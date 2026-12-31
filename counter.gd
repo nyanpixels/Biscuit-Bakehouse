@@ -5,10 +5,9 @@ extends Node2D
 func _ready() -> void:
 	pass 
 	
-var to_kitchen = preload("res://kitchen.tscn")
 
 func _to_kitchen():
-	get_tree().change_scene_to_packed(to_kitchen)
+	get_tree().change_scene_to_file("res://kitchen.tscn")
 
 func _on_button_pressed() -> void:
 	_to_kitchen()
