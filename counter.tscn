@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bkejth2jk32ih"]
+
+[ext_resource type="Texture2D" uid="uid://cxe6xsg0m6tsv" path="res://images/bg_counter.png" id="1_br5gr"]
+[ext_resource type="Script" uid="uid://ctu0jnyyvm8vf" path="res://counter.gd" id="1_cr1nf"]
+[ext_resource type="Texture2D" uid="uid://chwllolrchn2h" path="res://cat.png" id="2_cr1nf"]
+[ext_resource type="Script" uid="uid://bqk2qwvs5vh5m" path="res://cat.gd" id="3_8fso8"]
+
+[node name="Counter" type="Node2D" unique_id=691003230]
+script = ExtResource("1_cr1nf")
+
+[node name="BgCounter" type="Sprite2D" parent="." unique_id=1494005496]
+position = Vector2(960, 540)
+texture = ExtResource("1_br5gr")
+
+[node name="Cat" type="Sprite2D" parent="." unique_id=821656244]
+position = Vector2(550, 650)
+texture = ExtResource("2_cr1nf")
+script = ExtResource("3_8fso8")
+
+[node name="Button" type="Button" parent="." unique_id=15070984]
+offset_left = 44.0
+offset_top = 960.0
+offset_right = 353.0
+offset_bottom = 1046.0
+text = "To Kitchen"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -5,10 +5,5 @@ func _ready() -> void:
 	position.y = 1500
 	
 	var tween = create_tween()
-	tween.tween_property(self, "position:y", 650, 0.3)
-	tween.tween_property(self, "position:y", 670, 0.1)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	tween.tween_property(self, "position:y", 650, 0.4)
+	tween.tween_property(self, "position:y", 670, 0.2)
