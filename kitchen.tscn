@@ -3,9 +3,20 @@
 [ext_resource type="Script" uid="uid://6sff2jttsefw" path="res://kitchen.gd" id="1_ipk1y"]
 [ext_resource type="Texture2D" uid="uid://bahn1507gfhxv" path="res://images/bg_kitchen.png" id="1_vloss"]
 [ext_resource type="Script" uid="uid://dmg7i8na8o7b6" path="res://camera_2d.gd" id="2_xsyy8"]
+[ext_resource type="Texture2D" uid="uid://b8kmtvlmrk1th" path="res://images/kitchen_counter.png" id="4_kdutl"]
 
 [node name="Kitchen" type="Node2D" unique_id=1500886622]
 script = ExtResource("1_ipk1y")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2023736649]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=127793987]
+z_index = 1
+offset_left = 57.0
+offset_top = 928.0
+offset_right = 341.0
+offset_bottom = 1051.0
+text = "To Counter"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1362248233]
 anchor_mode = 0
@@ -15,17 +26,13 @@ limit_right = 1920
 limit_bottom = 1080
 script = ExtResource("2_xsyy8")
 
-[node name="Button" type="Button" parent="." unique_id=127793987]
-z_index = 1
-offset_left = 59.0
-offset_top = 933.0
-offset_right = 469.0
-offset_bottom = 1056.0
-text = "To Counter"
-
 [node name="BgKitchen" type="Sprite2D" parent="." unique_id=59337322]
 z_as_relative = false
 texture = ExtResource("1_vloss")
 centered = false
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="Counter" type="Sprite2D" parent="." unique_id=896208200]
+texture = ExtResource("4_kdutl")
+centered = false
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
