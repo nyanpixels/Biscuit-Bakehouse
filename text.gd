@@ -1,7 +1,38 @@
 extends Label
 
-func type():
-	text = "Hello, can I have %s?"% Global.random_recipe
+func random_int(min_int, max_int):
+	return randi_range(min_int, max_int)
+func random_recipe():
+	return Global.recipes.pick_random()
+
+### decides if order's recipe name should be plural
+func make_order(amt, recipe):
+	if "!" in recipe:
+		recipe = recipe.left(-1)
+	elif amt > 1:
+		# make plural
+		recipe += "s"
+	return "%d %s" % [amt, recipe]
+
+### joins orders
+func order():
+	var items : Array[String] = ["Hello! Can I get ", make_order(random_int(1,3), random_recipe())]
+	var item_count = random_int(1, 5)
+	if item_count !=1:
+		if item_count > 2:
+			while item_count != 1:
+				for i in item_count - 1:
+					items.append_array([", ", make_order(random_int(1,3), random_recipe())])
+					item_count -= 1
+			items.append_array([", and ", make_order(random_int(1,3), random_recipe())])
+		else:
+			items.append_array([" and ", make_order(random_int(1,3), random_recipe())])
+	items.append("?")
+	return ("".join(items))
+
+### animates final order
+func type_order() -> void:
+	text = order()
 
 ### When entering scene
 func _ready() -> void:
@@ -9,4 +40,4 @@ func _ready() -> void:
 
 ### When textbox appears, start typing the order
 func _on_textbox_start_order() -> void:
-	type()
+	type_order()

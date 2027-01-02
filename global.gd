@@ -1,5 +1,4 @@
 extends Node
 
 var customer = false
-var recipes: Array[String] = ["chocolate chip cookies", "brownies"]
-var random_recipe = recipes.pick_random()
+var recipes: Array[String] = ["chocolate chip cookie", "brownie", "bread!", "oat bread!", "snickerdoodle"]
