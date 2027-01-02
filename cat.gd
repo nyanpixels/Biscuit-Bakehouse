@@ -2,7 +2,7 @@ extends Sprite2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if Global.customer == false:
+	if not Global.customer:
 		position.x = 550
 		position.y = 1500
 		var tween = create_tween()
@@ -11,5 +11,10 @@ func _ready() -> void:
 		Global.customer = true
 	else:
 		pass
-	
-	
+
+signal customer_talk
+
+func _on_hitbox_click(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		print("Hi!")
+		customer_talk.emit()

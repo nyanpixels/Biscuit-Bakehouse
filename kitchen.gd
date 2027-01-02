@@ -5,8 +5,8 @@ func _ready() -> void:
 	pass 
 
 
-func _to_counter():
+func to_counter():
 	get_tree().change_scene_to_file("res://counter.tscn")
 
-func _on_button_pressed() -> void:
-	_to_counter()
+func on_button_pressed() -> void:
+	to_counter()

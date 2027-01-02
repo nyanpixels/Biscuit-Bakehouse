@@ -6,8 +6,8 @@ func _ready() -> void:
 	pass 
 	
 
-func _to_kitchen():
+func to_kitchen():
 	get_tree().change_scene_to_file("res://kitchen.tscn")
 
-func _on_button_pressed() -> void:
-	_to_kitchen()
+func on_button_pressed() -> void:
+	to_kitchen()

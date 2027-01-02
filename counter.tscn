@@ -5,13 +5,27 @@
 [ext_resource type="Texture2D" uid="uid://bucwkf1tjp5ry" path="res://images/cat.png" id="2_cr1nf"]
 [ext_resource type="Script" uid="uid://bqk2qwvs5vh5m" path="res://cat.gd" id="3_8fso8"]
 [ext_resource type="Texture2D" uid="uid://cn265hdrdf8hv" path="res://images/counter_top.png" id="5_8fso8"]
+[ext_resource type="Script" uid="uid://cbvwm3xiv5p8a" path="res://cat_hitbox.gd" id="5_85kp1"]
+[ext_resource type="Script" uid="uid://c5gh4emqii1or" path="res://text.gd" id="6_qpeqr"]
+[ext_resource type="Script" uid="uid://e8xvf2eagr53" path="res://textbox.gd" id="7_4la8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qpeqr"]
+size = Vector2(529, 618)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fso8"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.65, 0.37049994, 0.25999996, 1)
 
 [node name="Counter" type="Node2D" unique_id=691003230]
 script = ExtResource("1_cr1nf")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=630194044]
+[node name="ButtonLayer" type="CanvasLayer" parent="." unique_id=630194044]
 
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=15070984]
+[node name="Button" type="Button" parent="ButtonLayer" unique_id=15070984]
 offset_left = 44.0
 offset_top = 960.0
 offset_right = 353.0
@@ -22,14 +36,59 @@ text = "To Kitchen"
 position = Vector2(960, 540)
 texture = ExtResource("1_br5gr")
 
-[node name="Cat" type="Sprite2D" parent="." unique_id=821656244]
+[node name="Customer" type="Sprite2D" parent="." unique_id=821656244]
 position = Vector2(550, 650)
 texture = ExtResource("2_cr1nf")
 script = ExtResource("3_8fso8")
+
+[node name="Hitbox" type="Area2D" parent="Customer" unique_id=1460922278]
+script = ExtResource("5_85kp1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Customer/Hitbox" unique_id=529571076]
+position = Vector2(17.5, -116)
+shape = SubResource("RectangleShape2D_qpeqr")
 
 [node name="Countertop" type="Sprite2D" parent="." unique_id=1656814443]
 position = Vector2(0, 213)
 texture = ExtResource("5_8fso8")
 centered = false
 
-[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[node name="Textbox" type="MarginContainer" parent="." unique_id=762310953]
+offset_left = 914.0
+offset_top = 104.0
+offset_right = 1814.0
+offset_bottom = 604.0
+script = ExtResource("7_4la8s")
+
+[node name="Panel" type="Panel" parent="Textbox" unique_id=1812807040]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8fso8")
+
+[node name="MarginContainer" type="MarginContainer" parent="Textbox/Panel" unique_id=677236807]
+layout_mode = 0
+offset_right = 900.0
+offset_bottom = 500.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Textbox/Panel/MarginContainer" unique_id=985112810]
+propagate_maximum_size = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Textbox/Panel/MarginContainer/HBoxContainer" unique_id=595625010]
+custom_maximum_size = Vector2(820, -1)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 16
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Meow Meow Meow Meow Meow Meow meow Meow Meow Meow Meow Meow MEow Meow Meow Meow Meow Moe w Meow Meow Meow Meow placeholder text"
+autowrap_mode = 2
+script = ExtResource("6_qpeqr")
+
+[connection signal="pressed" from="ButtonLayer/Button" to="." method="on_button_pressed"]
+[connection signal="customer_talk" from="Customer" to="Textbox" method="_on_customer_talk"]
+[connection signal="input_event" from="Customer/Hitbox" to="Customer" method="_on_hitbox_click"]
+[connection signal="start_order" from="Textbox" to="Textbox/Panel/MarginContainer/HBoxContainer/Label" method="_on_textbox_start_order"]

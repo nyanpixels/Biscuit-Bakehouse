@@ -8,9 +8,9 @@
 [node name="Kitchen" type="Node2D" unique_id=1500886622]
 script = ExtResource("1_ipk1y")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2023736649]
+[node name="ButtonLayer" type="CanvasLayer" parent="." unique_id=2023736649]
 
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=127793987]
+[node name="Button" type="Button" parent="ButtonLayer" unique_id=127793987]
 z_index = 1
 offset_left = 57.0
 offset_top = 928.0
@@ -35,4 +35,4 @@ centered = false
 texture = ExtResource("4_kdutl")
 centered = false
 
-[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ButtonLayer/Button" to="." method="on_button_pressed"]
