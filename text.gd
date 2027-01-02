@@ -24,7 +24,7 @@ func make_order(amt, recipe):
 func order():
 	available_recipes = Global.recipes.duplicate()
 	var items : Array[String] = ["Hello! Can I get ", make_order(random_int(1,3), pick_recipe())]
-	var item_count = random_int(1, 5)
+	var item_count = random_int(1, Global.recipe_count)
 	if item_count !=1:
 		if item_count > 2:
 				for i in item_count - 2:

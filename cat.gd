@@ -14,7 +14,7 @@ func _ready() -> void:
 
 signal customer_talk
 
-func _on_hitbox_click(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_hitbox_click(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		print("Hi!")
 		customer_talk.emit()
