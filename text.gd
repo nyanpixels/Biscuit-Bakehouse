@@ -27,12 +27,11 @@ func order():
 	var item_count = random_int(1, 5)
 	if item_count !=1:
 		if item_count > 2:
-			while item_count != 1:
-				for i in item_count - 1:
+				for i in item_count - 2:
 					items.append_array([", ", make_order(random_int(1,3), pick_recipe())])
-			items.append_array([", and ", make_order(random_int(1,3), pick_recipe())])
-		else:
-			items.append_array([" and ", make_order(random_int(1,3), pick_recipe())])
+		items.append_array([", and ", make_order(random_int(1,3), pick_recipe())])
+	else:
+		items.append_array([" and ", make_order(random_int(1,3), pick_recipe())])
 	items.append("?")
 	return ("".join(items))
 
